@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom'
 import { articles } from '../data/news.js'
-import Carousel from '../components/Carousel.jsx'
-import UpcomingEvents from '../components/UpcomingEvents.jsx'
 import '../home.css'
 
-// Homepage — restored from the earlier Isaac's Draft layout (carousel +
-// upcoming events, icon link bar, mission band, featured split, latest
-// news, highlight cards), restyled onto the site's current BYU tokens.
-// Section styles come from isaac-site.css / isaac-pages.css; home.css
-// only holds the homepage-specific adjustments.
+// Homepage: the mission statement over a full-screen painting first, then
+// the icon link bar (peeking in under the painting), featured split, latest
+// news and highlight cards. Section styles come from isaac-site.css /
+// isaac-pages.css; home.css holds the homepage-specific pieces, including
+// the opening painting section.
 //
 // Placeholder copy and the links to removed pages ("More about us",
 // "Learn how it works" — both pointed at the old About page) are kept
@@ -73,23 +71,25 @@ const NEWS = articles.slice(0, 3)
 export default function Home() {
   return (
     <>
-      {/* HERO: carousel + condensed calendar */}
-      <section className="hero home-hero" data-screen-label="Home hero">
-        <div className="wrap hero-grid">
-          <Carousel />
-          <aside className="hero-aside" aria-label="Upcoming events">
-            <div className="hero-aside__head">
-              <h3>Upcoming</h3>
-              <p className="kicker">Next few weeks</p>
-            </div>
-            <UpcomingEvents limit={4} />
-            <div className="hero-aside__foot">
-              <Link className="link-more" to="/get-involved">
-                Full events calendar<span className="arrow">&rarr;</span>
-              </Link>
-            </div>
-          </aside>
+      {/* MISSION: the mission statement over Bierstadt's Yosemite, filling the first
+          screen except for a strip where the icon bar below peeks in.
+          Centred on landscape screens, low on the painting on portrait ones
+          (see home.css). Layout.jsx treats it as a painting header. */}
+      <section className="home-mission" data-screen-label="Mission">
+        <img
+          className="home-mission__painting"
+          src={`${import.meta.env.BASE_URL}images/bierstadt-yosemite-valley-2400.jpg`}
+          alt="Albert Bierstadt, Looking Down Yosemite Valley, California, a painting of sunset light pouring down a valley between granite cliffs"
+        />
+        <div className="wrap">
+          <p className="kicker home-mission__kicker">Our mission</p>
+          <p className="home-mission__statement">
+            We develop Christlike leaders who treat artificial intelligence{' '}
+            <em>as a stewardship</em> &mdash; harnessing it ethically for people, communities, and
+            the world.
+          </p>
         </div>
+        <p className="home-mission__credit">Albert Bierstadt, Looking Down Yosemite Valley, California, 1865</p>
       </section>
 
       {/* SYMBOL LINK BAR — mirrors the main nav */}
@@ -106,26 +106,6 @@ export default function Home() {
           ))}
         </div>
       </nav>
-
-      {/* MISSION */}
-      <section className="mission" data-screen-label="Mission">
-        <div className="wrap">
-          <div className="mission__inner">
-            <p className="kicker">Our mission</p>
-            <p className="mission__statement">
-              We develop Christlike leaders who treat artificial intelligence{' '}
-              <em>as a stewardship</em> &mdash; harnessing it ethically for people, communities, and
-              the world.
-            </p>
-            <div className="mission__actions">
-              <Link className="btn btn--accent" to="/principles">
-                Explore our guiding principles<span className="arrow">&rarr;</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-        <p className="mission__caption">George Inness, Peace and Plenty, 1865</p>
-      </section>
 
       {/* FEATURED */}
       <section className="section" data-screen-label="Featured">

@@ -1,24 +1,14 @@
 /* =========================================================================
    AI Ethics Initiative — page components
-   Hero carousel + calendar, symbol link bar, event rows, principles,
+   Hero carousel, symbol link bar, event rows, principles,
    partners, news, newsletter.
    ========================================================================= */
 
-/* ---------- Home hero: split (carousel + calendar) or stacked ------------- */
-/* .hero-grid's own padding-block only applies where that class is actually
-   used; the Get Involved page's carousel renders straight inside .hero
-   with no .hero-grid wrapper, so .hero needs its own padding too — without
-   it the carousel sits flush against the page header above and the
-   calendar section below. */
+/* ---------- Hero carousel (Events page) ----------------------------------- */
+/* The Get Involved page's carousel renders straight inside .hero, so .hero
+   carries the padding — without it the carousel sits flush against the page
+   header above and the calendar section below. */
 .hero { background: var(--paper); border-bottom: 1px solid var(--line); padding-block: clamp(48px, 6vw, 80px); }
-.hero-grid {
-  --hero-box: 480px;
-  display: grid; gap: clamp(24px, 3vw, 44px);
-  grid-template-columns: minmax(0, 1.95fr) minmax(290px, 0.95fr);
-  align-items: start;
-  padding-block: clamp(32px, 4vw, 52px);
-}
-:root[data-hero="stacked"] .hero-grid { grid-template-columns: 1fr; }
 
 /* carousel */
 .hero-main { position: relative; }
@@ -54,7 +44,6 @@
 .hero-slide__blurb { color: var(--muted); font-size: clamp(15px, 1.4vw, 17px); margin: 0; max-width: 40ch; }
 .hero-slide__body .btn { align-self: flex-start; margin-top: 6px; }
 :root[data-hero="stacked"] .hero-slide { grid-template-columns: 1.2fr 1fr; height: auto; min-height: 380px; }
-:root[data-hero="stacked"] .hero-aside { height: auto; overflow: visible; }
 
 .hero-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; }
 .hero-arrow {
@@ -67,15 +56,6 @@
 .hero-dot { width: 9px; height: 9px; border-radius: 50%; border: 0; background: var(--line-2); cursor: pointer; padding: 0; transition: background-color .55s ease, transform .3s ease; }
 .hero-dot[aria-current="true"] { background: var(--accent); transform: scale(1.25); }
 
-/* calendar aside */
-.hero-aside {
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 22px 22px 14px; display: flex; flex-direction: column;
-  height: var(--hero-box); overflow: hidden;
-}
-.hero-aside__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-.hero-aside__head h3 { font-size: 18px; font-family: var(--font-display); }
-.hero-aside__head .kicker { font-size: 11px; }
 .up-list { list-style: none; margin: 0; padding: 0; flex: 1; overflow: hidden; }
 .up-item { border-top: 1px solid var(--line); }
 .up-item:first-child { border-top: 0; }
@@ -88,13 +68,10 @@
 .up-mon { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
 .up-title { font-weight: 600; font-size: 14.5px; line-height: 1.3; display: block; }
 .up-sub { font-size: 12.5px; color: var(--muted); display: block; margin-top: 3px; }
-.hero-aside__foot { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
 
-:root[data-hero="stacked"] .hero-aside { margin-top: 4px; }
 :root[data-hero="stacked"] .up-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 22px; }
 :root[data-hero="stacked"] .up-item { border-top: 0; }
 :root[data-hero="stacked"] .up-item a { grid-template-columns: 48px 1fr; }
-@media (max-width: 1040px) { .hero-grid { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { :root[data-hero="stacked"] .up-list { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 720px) { .hero-slide { grid-template-columns: 1fr; } .hero-slide__media { min-height: 180px; order: -1; }
   :root[data-hero="stacked"] .up-list { grid-template-columns: 1fr; } }
@@ -117,46 +94,6 @@
 .symbar__sub { font-size: 12.5px; color: var(--muted); font-weight: 500; }
 @media (max-width: 860px) { .symbar__grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 480px) { .symbar__grid { grid-template-columns: repeat(2, 1fr); } }
-
-/* ---------- Mission band -------------------------------------------------- */
-/* Background: George Inness, Peace and Plenty, 1865 (The Met, public domain).
-   Navy stays as the fallback colour while the painting loads. */
-.mission {
-  position: relative;
-  background: var(--navy) url('/images/stewardship/mission-inness-peace-and-plenty.jpg') 50% 80% / cover no-repeat;
-  color: #fff;
-  /* On wide screens the band grows with the viewport so the sky, the two
-     elms and the harvest workers all stay in frame; below ~1400px the
-     content is already taller than this and nothing changes. */
-  min-height: 37vw;
-  display: flex; flex-direction: column; justify-content: center;
-}
-/* Navy gradient from the left: keeps the mission text high-contrast and ties
-   the band to BYU navy, then fades out so the right of the painting stays clear. */
-.mission::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background-image: linear-gradient(to right, rgba(0,46,93,0.75) 0%, rgba(0,46,93,0.45) 45%, rgba(0,46,93,0) 85%);
-}
-.mission > .wrap { position: relative; z-index: 1; }
-.mission__caption {
-  position: absolute; left: 20px; bottom: 14px; z-index: 2; margin: 0;
-  font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 11px; letter-spacing: .05em;
-  color: rgba(255,255,255,0.6); white-space: nowrap;
-}
-.mission .wrap { padding-block: clamp(64px, 9vw, 120px); }
-.mission__inner { max-width: 980px; }
-.mission .kicker { color: rgba(255,255,255,0.85); text-shadow: 0 1px 8px rgba(0,0,0,0.55); }
-/* Soft shadow keeps the white statement readable over the painting's bright sky. */
-.mission__statement { text-shadow: 0 2px 18px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.45); }
-.mission__caption { text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
-.mission__statement {
-  font-family: var(--font-display); font-weight: var(--display-weight);
-  font-size: clamp(26px, 4vw, 46px); line-height: 1.18; letter-spacing: -0.01em;
-  margin: 22px 0 0; text-wrap: balance;
-}
-.mission__actions { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
-.mission .btn--ghost { color: #fff; border-color: rgba(255,255,255,0.4); }
-.mission .btn--ghost:hover { background: rgba(255,255,255,0.08); border-color: #fff; }
 
 /* ---------- Featured split (image + text) --------------------------------- */
 .feature-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 4vw, 60px); align-items: center; }

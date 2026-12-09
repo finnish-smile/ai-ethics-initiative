@@ -285,8 +285,9 @@ export default function Layout() {
       // pinned fade — see Home.jsx/homepage.css), so it's watched via that
       // class rather than unconditionally like the sections after it.
       // .stew-hero-content is the Principles guidebook's painting header.
+      // .home-mission is the homepage's opening painting (the mission).
       const darkEls = document.querySelectorAll(
-        '.phead:not(.phead--paper), .ks-hero--painting, .stew-hero-content, .newsletter, .home-open, .cinema-finale-dark-zone, .mission, .pivot--in, .principles-framework, .practice, .reflect',
+        '.phead:not(.phead--paper), .ks-hero--painting, .stew-hero-content, .newsletter, .home-open, .cinema-finale-dark-zone, .home-mission, .pivot--in, .principles-framework, .practice, .reflect',
       )
       // Compare against the header's live height (taller at the top of the
       // page on wide screens, while the links sit on their own line).
@@ -305,7 +306,7 @@ export default function Layout() {
       // The painting band shows while a painting header fills the strip
       // behind the header (and not once you've scrolled past it).
       const painting = Array.from(
-        document.querySelectorAll('.ks-hero--painting, .phead--painting, .stew-hero-content'),
+        document.querySelectorAll('.ks-hero--painting, .phead--painting, .stew-hero-content, .home-mission'),
       ).some((el) => {
         const r = el.getBoundingClientRect()
         return r.top < navH && r.bottom > navH

@@ -1,26 +1,128 @@
 /* =========================================================================
    Homepage — adjustments on top of isaac-site.css / isaac-pages.css.
-   The section components themselves (.hero-grid, .symbar, .mission,
-   .feature-split, .card) are already on the BYU tokens there; this file
-   only covers what's specific to how the homepage stacks them.
+   The section components themselves (.symbar, .feature-split, .card) are
+   already on the BYU tokens there; this file holds the opening mission
+   painting and what's specific to how the homepage stacks the rest.
    ========================================================================= */
 
-/* The fixed, see-through nav floats over the top of the page, so the hero
-   needs room above it (same --nav-h-open clearance .phead uses). .hero and
-   .hero-grid each add their own vertical padding — on the homepage the
-   grid supplies it, so .hero's is dropped to avoid doubling up. */
-.home-hero {
-  padding-block: 0;
-  padding-top: var(--nav-h-open);
-  background: linear-gradient(170deg, var(--accent-wash), var(--paper) 55%);
+/* ---------- Mission (opening painting) -----------------------------------
+   Albert Bierstadt, Looking Down Yosemite Valley, California, 1865
+   (Birmingham Museum of Art, public domain). Fills the first screen except
+   for --mission-peek, the strip where the icon bar below shows through.
+   The same text sits two ways:
+     landscape screens — centred in the valley's glow over a soft dark halo
+     portrait screens  — low on the painting over a bottom fade, like the
+                         painting headers on Principles, Learn, News, Events
+   The fixed nav floats over the top; Layout.jsx gives it the see-through
+   painting band here, so the content clears it with --nav-h-open. */
+.home-mission {
+  --mission-peek: 124px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  height: max(480px, calc(100svh - var(--mission-peek)));
+  background: #3a2c1c; /* shows while the painting loads */
+  color: #fff;
+  text-align: center;
+}
+.home-mission__painting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.home-mission::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 58% at 50% 54%, rgba(18, 14, 10, 0.6) 0%, rgba(18, 14, 10, 0.36) 55%, rgba(18, 14, 10, 0.14) 100%);
+}
+.home-mission .wrap { position: relative; z-index: 1; width: 100%; padding-top: var(--nav-h-open); }
+/* "Our mission": spaced gold capitals between two fine rules. */
+.home-mission__kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  color: #F6DFA8;
+}
+.home-mission__kicker::before,
+.home-mission__kicker::after {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.75;
+}
+.home-mission__statement {
+  margin: 26px auto 0;
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  /* Scales with width, but also with height so short laptop screens keep
+     the statement clear of the header. */
+  font-size: clamp(30px, min(4.3vw, 6.6vh), 60px);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: #FBF7EF;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(10, 8, 5, 0.6);
+}
+/* "as a stewardship" in a warm gold drawn from the painting's light. */
+.home-mission__statement em { font-style: italic; color: #F6DFA8; }
+/* Painting credit: bottom-left corner, small and faint. */
+.home-mission__credit {
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 480px) {
+  .home-mission__credit { right: 20px; white-space: normal; }
 }
 
-/* The carousel/calendar pair sit on the white page now (not the old warm
-   paper), so give both boxes a white fill + soft shadow to lift them. */
-.home-hero .hero-slide,
-.home-hero .hero-aside {
-  background: #fff;
-  box-shadow: var(--shadow-sm);
+/* Portrait screens (phones, upright tablets): text low on the painting so
+   the sky and peaks stay clear; "Our mission" in spaced serif capitals. */
+@media (orientation: portrait) {
+  .home-mission { align-items: flex-end; text-align: left; }
+  .home-mission::after {
+    background: linear-gradient(to top, rgba(16, 12, 8, 0.82) 0%, rgba(16, 12, 8, 0.52) 30%, rgba(16, 12, 8, 0) 62%);
+  }
+  .home-mission .wrap { padding-bottom: clamp(56px, 9vh, 100px); }
+  .home-mission__kicker {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(14px, 1.6vw, 16px);
+    letter-spacing: 0.24em;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .home-mission__kicker::before,
+  .home-mission__kicker::after { content: none; }
+  .home-mission__statement {
+    margin: 18px 0 0;
+    max-width: 31ch;
+    font-size: clamp(28px, 3.9vw, 54px);
+    line-height: 1.16;
+    letter-spacing: 0.005em;
+    color: #F4F0E8;
+    text-shadow: 0 2px 18px rgba(20, 17, 12, 0.55);
+  }
 }
 
 /* Four tiles, matching the main nav, instead of the original five. */
@@ -30,14 +132,6 @@
 }
 @media (max-width: 640px) {
   .symbar--4 .symbar__grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* Mission band: the "stewardship" emphasis in a warm cream drawn from the
-   Inness painting behind it (the old light-blue tint was built for navy and
-   loses contrast against the painting's sky). */
-.mission__statement em {
-  font-style: italic;
-  color: #F6DFA8;
 }
 
 /* Latest news sits in a light band so it separates from the white sections
@@ -56,21 +150,6 @@
 .home-highlight .card__excerpt { font-size: 16px; }
 .home-highlight .link-more { margin-top: 18px; }
 .home-highlight { border-top: 3px solid var(--accent); }
-
-/* Once the hero stacks (single column), the calendar no longer needs to
-   match the carousel's height — let it shrink to fit its events instead
-   of leaving a tall empty box. */
-@media (max-width: 1040px) {
-  .home-hero .hero-aside { height: auto; }
-}
-
-/* On phones the slide stacks image-over-text, so the fixed desktop height
-   (--hero-box) would clip the button on the longest slide. Let each slide
-   size to its content; the slides share one grid cell, so the slideshow
-   takes the height of the tallest one and doesn't jump between slides. */
-@media (max-width: 720px) {
-  .home-hero .hero-slide { height: auto; }
-}
 
 /* Navy placeholder for the featured image — same treatment the carousel
    uses for its navy slides, until real artwork is dropped in. */
