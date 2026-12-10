@@ -124,8 +124,12 @@ export default function Home() {
               <p className="kicker">Featured</p>
               <h2>AI Constitution Competition</h2>
               <p className="lead">
-                Using the principles in our AI Stewardship handbook, write your own rules for using
-                generative AI, then submit your constitution and a short video explaining it.
+                Using the principles in our{' '}
+                <Link className="lead-link" to="/principles">
+                  AI Stewardship guide
+                </Link>
+                , define what ethical stewardship of generative AI looks like in your life. Share it
+                with us for a chance to win!
               </p>
               <Link className="link-more" to="/constitution">
                 Enter the competition<span className="arrow">&rarr;</span>
@@ -240,7 +244,7 @@ export default function Home() {
               <div className="card__body">
                 <p className="kicker">Stay in the loop</p>
                 <h3 className="card__title">The Inchworm Dispatch</h3>
-                <p className="card__excerpt">The week’s AI ethics news, gathered in one place.</p>
+                <p className="card__excerpt">Relevant news for curious stewards</p>
                 <span className="link-more">
                   <span className="uline">Browse now</span>
                   <span className="arrow">&rarr;</span>

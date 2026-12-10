@@ -160,6 +160,20 @@
   .symbar--4 .symbar__label { font-size: 12px; }
 }
 
+/* Inline link in the Featured paragraph ("AI Stewardship guide"): keeps the
+   paragraph's colour with a royal-blue dotted underline; on hover the
+   underline turns solid. It wraps like normal text, and the underline runs
+   under every word on every line. The hover rule restates the whole
+   underline because the site-wide a:hover would otherwise reset its colour,
+   thickness and offset. */
+.lead-link,
+.lead-link:hover {
+  color: inherit;
+  text-decoration: underline dotted var(--accent) 2px;
+  text-underline-offset: 4px;
+}
+.lead-link:hover { text-decoration-style: solid; }
+
 /* ---------- Upcoming events (between Featured and Latest news) ----------
    Pale-blue band. Each event is a white card like a tear-off desk-calendar
    page: royal-blue month strip, big day number, then the title and time.
