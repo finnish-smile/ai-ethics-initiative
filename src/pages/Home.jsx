@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import { articles } from '../data/news.js'
+import { events, parseDate, DOW, MON } from '../data/events.js'
 import '../home.css'
 
 // Homepage: the mission statement over a full-screen painting first, then
-// the icon link bar (peeking in under the painting), featured split, latest
-// news and highlight cards. Section styles come from isaac-site.css /
+// the icon link bar (peeking in under the painting), featured split,
+// upcoming events, latest news and highlight cards. Section styles come from isaac-site.css /
 // isaac-pages.css; home.css holds the homepage-specific pieces, including
 // the opening painting section.
 //
@@ -16,7 +17,6 @@ const TILES = [
   {
     to: '/principles',
     label: 'Principles',
-    sub: 'Ethical AI Use',
     icon: (
       <>
         <path d="M24 6l14 6v10c0 9-6 15-14 18-8-3-14-9-14-18V12z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
@@ -27,7 +27,6 @@ const TILES = [
   {
     to: '/kickstart',
     label: 'Learn',
-    sub: 'Public Resources',
     icon: (
       <>
         <path d="M5 18l19-9 19 9-19 9z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
@@ -39,7 +38,6 @@ const TILES = [
   {
     to: '/get-involved',
     label: 'Events',
-    sub: 'Calendar',
     icon: (
       <>
         <rect x="8" y="11" width="32" height="29" rx="3" stroke="currentColor" strokeWidth="2.2" />
@@ -53,7 +51,6 @@ const TILES = [
   {
     to: '/news',
     label: 'News',
-    sub: 'Featured Articles',
     icon: (
       <>
         <path d="M8 12h24v26H11a3 3 0 0 1-3-3z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
@@ -68,7 +65,17 @@ const TILES = [
 // (the same three the News page lists).
 const NEWS = articles.slice(0, 3)
 
+// Upcoming events: today's and future events from data/events.js (already
+// sorted by date), at most four. How many show depends on the screen width
+// (see home.css). Today is the visitor's local date.
+function upcomingEvents() {
+  const now = new Date()
+  const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-')
+  return events.filter((e) => e.date >= today).slice(0, 4)
+}
+
 export default function Home() {
+  const upcoming = upcomingEvents()
   return (
     <>
       {/* MISSION: the mission statement over Bierstadt's Yosemite, filling the first
@@ -101,7 +108,6 @@ export default function Home() {
                 {t.icon}
               </svg>
               <span className="symbar__label">{t.label}</span>
-              <span className="symbar__sub">{t.sub}</span>
             </Link>
           ))}
         </div>
@@ -126,6 +132,59 @@ export default function Home() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* UPCOMING EVENTS: desk-calendar cards; with no upcoming events, a short
+          message and a button to the full calendar instead. */}
+      <section className="home-events" data-screen-label="Upcoming events">
+        <div className="wrap">
+          <div className="home-events__head">
+            <div>
+              <p className="kicker">Upcoming</p>
+              <h2>Events</h2>
+            </div>
+            {upcoming.length > 0 && (
+              <Link className="link-more home-events__more" to="/get-involved">
+                Full calendar<span className="arrow">&rarr;</span>
+              </Link>
+            )}
+          </div>
+          {upcoming.length > 0 ? (
+            <ol className="home-events__list">
+              {upcoming.map((e) => {
+                const d = parseDate(e.date)
+                return (
+                  <li className="home-events__item" key={e.slug}>
+                    <Link to={e.href || `/events/${e.slug}`}>
+                      <span className="home-events__date">
+                        <span className="home-events__mon">{MON[d.getMonth()]}</span>
+                        <span className="home-events__day">{d.getDate()}</span>
+                        <span className="home-events__dow">{DOW[d.getDay()]}</span>
+                      </span>
+                      <span className="home-events__meta">
+                        <span className="home-events__title">{e.title}</span>
+                        {(e.time || e.place) && (
+                          <span className="home-events__sub">{[e.time, e.place].filter(Boolean).join(' · ')}</span>
+                        )}
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ol>
+          ) : (
+            <>
+              <p className="home-events__empty">
+                No upcoming events right now. Check the full calendar for what&rsquo;s been happening.
+              </p>
+              <div className="home-events__foot">
+                <Link className="btn btn--ghost" to="/get-involved">
+                  View full calendar<span className="arrow">&rarr;</span>
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </section>
 

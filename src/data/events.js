@@ -48,14 +48,14 @@ export const spotlights = [
 // sends the event's links to a dedicated page instead of /events/<slug>.
 export const events = [
   {
-    date: '2026-10-01',
+    date: '2027-02-01',
     title: 'AI Constitution Competition',
     type: 'Competition',
     slug: 'ai-constitution-competition',
     href: '/constitution',
   },
   {
-    date: '2026-11-05',
+    date: '2027-03-25',
     title: 'Case Competition',
     type: 'Competition',
     slug: 'case-competition',
